@@ -270,6 +270,48 @@ describe('FormGroupTypeAheadMultiSelect Component', () => {
     expect(onHandleSelection).not.toHaveBeenCalled();
   });
 
+  it('does not remove a read-only value when Enter defaults to the first disabled option', async () => {
+    const user = userEvent.setup();
+    const onHandleSelection = vi.fn();
+    renderComponent({
+      options: [
+        { value: 'read-only', label: 'Read Only' },
+        { value: 'enabled', label: 'Enabled' },
+      ],
+      value: [{ name: 'Read Only', isReadOnly: true }],
+      onHandleSelection,
+    });
+
+    const input = screen.getByRole('textbox');
+    await user.click(input);
+    await user.type(input, 'Read Only');
+    expect(await screen.findByRole('option', { name: 'Read Only' })).toBeDisabled();
+
+    await user.keyboard('{Enter}');
+
+    expect(onHandleSelection).not.toHaveBeenCalled();
+  });
+
+  it('keeps the create option enabled when its label collides with a read-only value', async () => {
+    const user = userEvent.setup();
+    const onHandleSelection = vi.fn();
+    renderComponent({
+      options: [],
+      value: [{ name: 'Create "new-item"', isReadOnly: true }],
+      onHandleSelection,
+    });
+
+    const input = screen.getByRole('textbox');
+    await user.click(input);
+    await user.type(input, 'new-item');
+
+    const createOption = await screen.findByRole('option', { name: 'Create "new-item"' });
+    expect(createOption).not.toBeDisabled();
+    await user.click(createOption);
+
+    expect(onHandleSelection).toHaveBeenCalledWith({ name: 'new-item' });
+  });
+
   it('opens while typing and creates a new option for an unmatched value', async () => {
     const user = userEvent.setup();
     const onHandleSelection = vi.fn();
