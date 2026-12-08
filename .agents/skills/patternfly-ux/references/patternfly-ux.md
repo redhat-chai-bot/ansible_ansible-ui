@@ -151,6 +151,7 @@ Canonical structure for feature pages (as used in product code today):
 - Typeahead / async select patterns for large option sets — follow existing `PageForm` select inputs; avoid native `<select>` for new UI
 - Edit flows: **`reset(record)`** with the loaded record's values when the dialog opens or the edited record changes. A bare `reset()` restores the defaults from the first render.
 - Submit / Cancel: pass `submitText` / `onCancel` to the page form (default footer renders `PageFormSubmitButton` + `PageFormCancelButton` with Cancel as `variant="link"`). Override `footer` only when a page already uses a custom footer
+- **Conditional fields:** When a selection (e.g. a type dropdown) reveals additional inputs, group those inputs under a consistent heading (e.g. "Type options") using the framework's existing layout and spacing conventions. Maintain consistent heading hierarchy, spacing, field order, labels, and control types across create/edit forms and their corresponding detail views — do not add page-specific spacing or layout overrides
 
 ---
 
@@ -239,7 +240,8 @@ After delete: remove from list or navigate back; use framework alert toaster pat
 - Declare actions as `IPageAction<T>[]` with correct `PageActionSelection` (`None` / `Single` / `Multiple`)
 - Put rarely used / destructive items in kebab (`Dropdown`); pin frequent actions with `isPinned` when matching sibling pages
 - Order: non-destructive first, separator, destructive last (`isDanger: true`)
-- Labels: sentence case action text per capitalization guide (e.g. "Delete organization")
+- Labels: sentence case **verb + noun** text per capitalization guide (e.g. "Create user", "Edit credential", "Delete organization"). Keep labels consistent across list toolbar, row, and detail-page actions for the same resource
+- Use familiar `@patternfly/react-icons` icons (`PlusCircleIcon`, `EditIcon`, `TrashIcon`, …) to reinforce labels; icons must accompany text, not replace it — a bare icon button without a visible label needs an `aria-label`
 - Disable with an explanatory `isDisabled` string (tooltip) when the user can see the control but cannot use it
 - `isHidden` applies to **`None` and `Single`** actions — not to **`Multiple`** bulk actions
 
@@ -258,7 +260,7 @@ After delete: remove from list or navigate back; use framework alert toaster pat
 ## 11. Content, capitalization, and i18n
 
 - Follow **`docs/dev/capitalization.md`** and [PatternFly capitalization](https://www.patternfly.org/ux-writing/capitalization)
-- All user-facing strings via `t('…')` — never compare translated strings in logic (see AGENTS.md i18n)
+- Static UI copy via `t('…')`; keep API-provided and user-provided dynamic values (names, labels, descriptions) raw — never pass them to `t()` (colons and special characters break i18next namespace parsing). Never compare translated strings in logic
 - Prefer actionable errors ("Unable to load organizations. Try again.") over opaque failures
 - For **new** long-form blocks, prefer PF `Content` / `Title` when nearby code already does — do not mass-convert existing pages
 
@@ -284,7 +286,7 @@ Target **WCAG 2.1 AA** / Section 508-minded implementation. PatternFly helps; co
 - Vitest: prefer roles/labels; `userEvent.setup()` for new interaction tests (see AGENTS.md)
 - ESLint: `eslint-plugin-jsx-a11y` — no new suppressions
 - Manual: keyboard through primary flows on changed screens
-- Live UI: Playwright MCP / browser tools (`https://localhost:4100`, bypass TLS warning per AGENTS.md)
+- Live UI: Playwright MCP / browser tools (`https://localhost:4100`)
 
 ---
 

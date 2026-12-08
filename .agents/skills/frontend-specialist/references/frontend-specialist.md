@@ -49,15 +49,15 @@ This monorepo has 7 workspaces. Identify which one you are working in before
 writing code — each has its own API helper, PageForm wrapper, error adapter,
 view hook, and response format.
 
-| Workspace     | Directory           | API Helper   | PageForm Wrapper   | View Hook    | Response Format                                               |
-| ------------- | ------------------- | ------------ | ------------------ | ------------ | ------------------------------------------------------------- |
-| **AWX**       | `frontend/awx/`     | `awxAPI`     | `AwxPageForm`      | `useAwxView` | `{ count, results, next, previous }`                          |
-| **EDA**       | `frontend/eda/`     | `edaAPI`     | `EdaPageForm`      | `useEdaView` | `{ count, results }`                                          |
-| **Hub**       | `frontend/hub/`     | `hubAPI`     | `HubPageForm`      | `useHubView` | Galaxy: `{ meta, data, links }` or Pulp: `{ count, results }` |
-| **Platform**  | `platform/`         | `gatewayAPI` | `PlatformPageForm` | —            | Varies                                                        |
-| **Framework** | `framework/`        | —            | `PageForm` (base)  | `useView`    | —                                                             |
-| **Common**    | `frontend/common/`  | —            | —                  | —            | —                                                             |
-| **Chatbot**   | `frontend/chatbot/` | —            | —                  | —            | —                                                             |
+| Workspace     | Directory           | API Helper   | PageForm Wrapper   | View Hook         | Response Format                                               |
+| ------------- | ------------------- | ------------ | ------------------ | ----------------- | ------------------------------------------------------------- |
+| **AWX**       | `frontend/awx/`     | `awxAPI`     | `AwxPageForm`      | `useAwxView`      | `{ count, results, next, previous }`                          |
+| **EDA**       | `frontend/eda/`     | `edaAPI`     | `EdaPageForm`      | `useEdaView`      | `{ count, results }`                                          |
+| **Hub**       | `frontend/hub/`     | `hubAPI`     | `HubPageForm`      | `useHubView`      | Galaxy: `{ meta, data, links }` or Pulp: `{ count, results }` |
+| **Platform**  | `platform/`         | `gatewayAPI` | `PlatformPageForm` | `usePlatformView` | Varies                                                        |
+| **Framework** | `framework/`        | —            | `PageForm` (base)  | `useView`         | —                                                             |
+| **Common**    | `frontend/common/`  | —            | —                  | —                 | —                                                             |
+| **Chatbot**   | `frontend/chatbot/` | —            | —                  | —                 | —                                                             |
 
 Key differences:
 
@@ -174,7 +174,7 @@ accessibility.
 - Use PF6 components as foundation — never recreate existing PF components
 - Use PF6 layout components (Stack, Flex, Grid) for spacing
 - Use PF6 design tokens where available, not hardcoded px values
-- Prefer the PF6 design system first; for custom styling use CSS modules or styled-components
+- Prefer the PF6 design system first; for custom styling use styled-components or co-located `.css` (CSS modules are not used in this repo)
 
 ### SWR
 

@@ -96,7 +96,7 @@ Check whether the changes follow:
 | Copy-pasted `Modal` + confirm/delete/bulk                            | Use `usePageDialogs`, `useBulkConfirmation`, etc.                                                                |
 | `t('…')` in `if` / `===` logic                                       | Compare API values; see i18n safety below                                                                        |
 | `useEffect` + `setState` for derived data                            | useMemo or compute in render                                                                                     |
-| New `use*.ts` without `use*.test`                                    | Missing hook tests                                                                                               |
+| New `use*.ts` without `use*.test` (non-trivial logic)                | Tests when behavior is non-trivial (same threshold as frontend-specialist checklist)                             |
 | `useEffect` watching form fields + `setValue`                        | Move cascades to `onChange`                                                                                      |
 | `eslint-disable`, `@ts-ignore`, `@ts-expect-error`                   | Rule bypass in new code                                                                                          |
 | `useEffect` + `useState` + API call                                  | Use SWR                                                                                                          |
@@ -106,14 +106,14 @@ Check whether the changes follow:
 
 **Review-only (not always in ESLint):**
 
-| Check                                     | How to verify                                                                                   |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| UI PR has screenshots/recordings          | PR description or attachments                                                                   |
+| Check                                     | How to verify                                                                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| UI PR has screenshots/recordings          | PR description or attachments                                                                                                                                                              |
 | Mock API updated                          | Playwright mock routes (`playwright/tests/visual/visualMockApi.ts`, spec `page.route`, or shared `playwright/` helpers) when `mock chromium` runs need new endpoints (Vitest: msw in-test) |
-| Mutation + list refresh                   | SWR `mutate` / invalidation updates all affected views                                          |
-| Zero **new** ESLint / guardrails warnings | Treat new warnings as blockers                                                                  |
-| Playwright table actions                  | Uses `getTableRow` / `clickTableRow`, not naive row filters                                     |
-| Refactor still covered                    | Changed tests still exercise new code paths                                                     |
+| Mutation + list refresh                   | SWR `mutate` / invalidation updates all affected views                                                                                                                                     |
+| Zero **new** ESLint / guardrails warnings | Treat new warnings as blockers                                                                                                                                                             |
+| Playwright table actions                  | Uses `getTableRow` / `clickTableRow`, not naive row filters                                                                                                                                |
+| Refactor still covered                    | Changed tests still exercise new code paths                                                                                                                                                |
 
 **Vitest vs Playwright:** Prefer accessible queries in **new or substantially changed** Vitest tests; many existing unit tests use `getByTestId`. Playwright may use `data-testid` — do not flag that in E2E files.
 
